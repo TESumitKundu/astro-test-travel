@@ -559,11 +559,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
               <button class="planner-sentence-submit" type="submit" data-planner-submit>
                 Search tours
               </button>
-              <div class="planner-next-step" aria-live="polite">
-                <span>Selected so far</span>
-                <strong data-planner-summary>Choose a signal to begin.</strong>
-                <small>Open any highlighted word, pick one option, then search matching tours.</small>
-              </div>
             </div>
             <div class="planner-visual" aria-hidden="true" data-planner-visual>
               <img class="is-active" data-visual-field="place" src={withBase("/hero.jpg")} alt="" />
@@ -576,7 +571,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
                 <span data-visual-caption>Pick any signal. The preview follows your route.</span>
               </div>
             </div>
-            <div class="planner-live-results" data-planner-results aria-label="Matching tour preview"></div>
           </div>
         </div>
       </form>
@@ -982,10 +976,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
             tripPlanner.querySelectorAll<HTMLSelectElement>("[data-planner-filter]"),
           );
           const count = tripPlanner.querySelector<HTMLElement>("[data-planner-count]");
-          const summary =
-            tripPlanner.querySelector<HTMLElement>("[data-planner-summary]");
-          const results =
-            tripPlanner.querySelector<HTMLElement>("[data-planner-results]");
           const submit =
             tripPlanner.querySelector<HTMLButtonElement>("[data-planner-submit]");
           const signalToggles = Array.from(
@@ -1042,18 +1032,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
             season: getField("season")?.value || "",
             style: getField("style")?.value || "",
           });
-
-          const escapePlannerHtml = (value: string) =>
-            value.replace(/[&<>"']/g, (character) => {
-              const entities: Record<string, string> = {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;",
-              };
-              return entities[character] || character;
-            });
 
           const tourMatches = (tour: PlannerTour) => {
             const state = getPlannerState();
@@ -1123,16 +1101,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
             setVisualByField(activeField || "place");
           };
 
-          const renderPlannerCard = (tour: PlannerTour) => `
-            <a class="planner-preview-card" href="${plannerPath(`/tours/${tour.slug}/`)}">
-              <img src="${plannerPath(placeImageMap[tour.place] || tour.coverImage || "/uploads/tour-kerala.svg")}" alt="" loading="lazy" />
-              <span>
-                <b>${escapePlannerHtml(tour.title)}</b>
-                <small>${escapePlannerHtml(tour.place)} · ${tour.duration.nights}N/${tour.duration.days}D</small>
-              </span>
-            </a>
-          `;
-
           const updatePlannerUrl = () => {
             const params = new URLSearchParams();
             Object.entries(getPlannerState()).forEach(([key, value]) => {
@@ -1180,20 +1148,12 @@ const heroMoodTiles = site.heroMoodTiles || [];
             if (count) {
               count.textContent = `${matches.length} ${matches.length === 1 ? "tour" : "tours"} available`;
             }
-            if (summary) {
-              summary.textContent = signals.length
-                ? signals.join(" + ")
-                : "Choose a signal to begin.";
-            }
             if (submit) {
               submit.textContent = signals.length
                 ? matches.length
                   ? `Show ${matches.length} matching ${matches.length === 1 ? "tour" : "tours"}`
                   : "Show nearby ideas"
                 : `Explore ${plannerTours.length || ""} tours`.trim();
-            }
-            if (results) {
-              results.innerHTML = matches.slice(0, 3).map(renderPlannerCard).join("");
             }
             updatePlannerUrl();
           };
@@ -1275,7 +1235,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
             })
             .catch(() => {
               if (count) count.textContent = "Tours could not be loaded";
-              if (summary) summary.textContent = "Please use the search button.";
             });
         });
       </script>
@@ -1977,87 +1936,16 @@ const heroMoodTiles = site.heroMoodTiles || [];
     box-shadow: 0 16px 34px rgba(200, 77, 22, 0.22);
   }
 
-  .planner-live-results {
-    display: grid;
-    gap: 12px;
-    padding: 16px;
-    border: 1px solid rgba(232, 221, 201, 0.9);
-    background: var(--surface-strong);
-  }
 
-  .planner-live-results {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(180px, 0.35fr) minmax(0, 0.65fr);
-    align-items: center;
-    border-radius: 22px;
-  }
 
-  .planner-live-results p {
-    margin: 0 0 4px;
-    color: var(--ink);
-    font-size: 1.12rem;
-    font-weight: 900;
-  }
 
-  .planner-live-results small {
-    color: var(--muted);
-    font-weight: 800;
-  }
 
-  .planner-preview-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
 
-  :global(.planner-preview-card) {
-    position: relative;
-    overflow: hidden;
-    min-height: 116px;
-    border-radius: 14px;
-    color: #fff;
-    text-decoration: none;
-  }
 
-  :global(.planner-preview-card img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
 
-  :global(.planner-preview-card::after) {
-    position: absolute;
-    inset: 0;
-    content: "";
-    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.62));
-  }
 
-  :global(.planner-preview-card span) {
-    position: absolute;
-    z-index: 1;
-    right: 10px;
-    bottom: 10px;
-    left: 10px;
-  }
 
-  :global(.planner-preview-card b),
-  :global(.planner-preview-card small) {
-    display: block;
-  }
 
-  :global(.planner-preview-card b) {
-    font-size: 0.88rem;
-    line-height: 1.05;
-  }
-
-  :global(.planner-preview-card small) {
-    margin-top: 4px;
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 0.72rem;
-    font-weight: 800;
-  }
 
   .interactive-planner {
     overflow: visible;
@@ -2222,15 +2110,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
   .interactive-planner .planner-field:focus-within .planner-media {
     opacity: 0.72;
     transform: translateY(0) rotate(0deg);
-  }
-
-  .interactive-planner .planner-live-results {
-    position: relative;
-    z-index: 6;
-    margin-top: 18px;
-    border-radius: 18px;
-    background: rgba(255, 253, 248, 0.94);
-    box-shadow: 0 22px 58px rgba(7, 20, 17, 0.12);
   }
 
   .interactive-planner [data-planner-submit] {
@@ -3548,10 +3427,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
     border-radius: 999px;
   }
 
-  .interactive-planner .planner-live-results {
-    grid-column: 1 / -1;
-  }
-
   @media (max-width: 760px) {
     .interactive-planner .planner-fields {
       gap: 8px;
@@ -3605,20 +3480,7 @@ const heroMoodTiles = site.heroMoodTiles || [];
       margin-left: -28px;
     }
 
-    .interactive-planner .planner-live-results,
-    .interactive-planner .planner-preview-grid {
-      grid-template-columns: 1fr;
-    }
 
-    .interactive-planner .planner-preview-grid {
-      display: grid;
-      max-height: 270px;
-      overflow-y: auto;
-    }
-
-    :global(.planner-preview-card) {
-      min-height: 132px;
-    }
   }
 
   /* Final planner pass: compact travel console. This intentionally overrides the older strip experiment above. */
@@ -3816,21 +3678,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
     transform: translateY(1px);
   }
 
-  .interactive-planner .planner-live-results {
-    grid-column: 1;
-    display: grid;
-    grid-template-columns: minmax(180px, 0.38fr) minmax(0, 0.62fr);
-    gap: 14px;
-    align-items: center;
-    min-height: 116px;
-    margin: 0;
-    padding: 16px;
-    border: 1px solid rgba(7, 20, 17, 0.08);
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.74);
-    box-shadow: none;
-  }
-
   .interactive-planner [data-planner-submit],
   .interactive-planner :global(.planner-fields > button) {
     grid-column: 2;
@@ -3861,8 +3708,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
       grid-template-columns: 1fr;
       border-radius: 0 0 28px 28px;
     }
-
-    .interactive-planner .planner-live-results,
     .interactive-planner [data-planner-submit],
     .interactive-planner :global(.planner-fields > button) {
       grid-column: 1;
@@ -3911,18 +3756,11 @@ const heroMoodTiles = site.heroMoodTiles || [];
       padding-inline: 14px;
       padding-bottom: 14px;
     }
-
-    .interactive-planner .planner-live-results,
     .interactive-planner [data-planner-submit],
     .interactive-planner :global(.planner-fields > button) {
       grid-column: 1 / -1;
       min-height: 58px;
       border-radius: 999px;
-    }
-
-    .interactive-planner .planner-live-results {
-      grid-template-columns: 1fr;
-      border-radius: 16px;
     }
   }
 
@@ -4253,24 +4091,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
     content: "";
   }
 
-  .interactive-planner.has-signals .planner-live-results {
-    border-color: rgba(239, 111, 47, 0.24);
-    background: rgba(255, 244, 234, 0.72);
-  }
-
-  .interactive-planner .planner-live-results {
-    grid-column: 1;
-    display: grid;
-    grid-template-columns: minmax(180px, 0.34fr) minmax(0, 0.66fr);
-    gap: 16px;
-    min-height: 118px;
-    margin-top: 0;
-    padding: 16px;
-    border: 1px solid rgba(7, 20, 17, 0.1);
-    border-radius: 18px;
-    background: rgba(255, 253, 248, 0.78);
-    box-shadow: none;
-  }
 
   .interactive-planner [data-planner-submit],
   .interactive-planner :global(.planner-fields > button) {
@@ -4294,8 +4114,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
       min-height: 320px;
       transform: rotate(0deg);
     }
-
-    .interactive-planner .planner-live-results,
     .interactive-planner [data-planner-submit],
     .interactive-planner :global(.planner-fields > button) {
       grid-column: 1;
@@ -4355,12 +4173,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
       left: 18px;
       right: 18px;
       bottom: 18px;
-    }
-
-    .interactive-planner .planner-live-results {
-      grid-template-columns: 1fr;
-      min-height: auto;
-      border-radius: 16px;
     }
 
     .interactive-planner [data-planner-submit],
@@ -4534,12 +4346,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
 
   .planner-visual span {
     font-size: clamp(1.1rem, 1.5vw, 1.42rem);
-  }
-
-  .interactive-planner .planner-live-results {
-    grid-column: 1 / -1;
-    margin-top: 0;
-    border-radius: 20px;
   }
 
   .interactive-planner [data-planner-submit],
@@ -6278,36 +6084,8 @@ const heroMoodTiles = site.heroMoodTiles || [];
     transform: translateY(-2px);
   }
 
-  .planner-next-step {
-    display: grid;
-    gap: 5px;
-    max-width: 540px;
-    padding: 16px;
-    border: 1px solid rgba(7, 20, 17, 0.1);
-    border-radius: 16px;
-    background: rgba(255, 253, 248, 0.82);
-  }
 
-  .planner-next-step span {
-    color: rgba(7, 20, 17, 0.54);
-    font-size: 0.72rem;
-    font-weight: 950;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
 
-  .planner-next-step strong {
-    color: var(--ink);
-    font-size: 1.05rem;
-    line-height: 1.35;
-  }
-
-  .planner-next-step small {
-    color: rgba(7, 20, 17, 0.58);
-    font-size: 0.9rem;
-    font-weight: 750;
-    line-height: 1.45;
-  }
 
   .planner-visual {
     position: relative;
@@ -6372,54 +6150,10 @@ const heroMoodTiles = site.heroMoodTiles || [];
     line-height: 1.08;
   }
 
-  .interactive-planner .planner-live-results {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
 
-  .planner-preview-card {
-    display: grid;
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 12px;
-    align-items: center;
-    min-height: 94px;
-    padding: 10px;
-    border: 1px solid rgba(7, 20, 17, 0.1);
-    border-radius: 16px;
-    background: #fffdf8;
-    color: var(--ink);
-    text-decoration: none;
-  }
 
-  .planner-preview-card img {
-    width: 84px;
-    height: 74px;
-    border-radius: 12px;
-    object-fit: cover;
-    background: #eef8f4;
-  }
 
-  .planner-preview-card b,
-  .planner-preview-card small {
-    display: block;
-  }
 
-  .planner-preview-card b {
-    overflow: hidden;
-    font-size: 0.98rem;
-    font-weight: 950;
-    line-height: 1.15;
-    text-overflow: ellipsis;
-  }
-
-  .planner-preview-card small {
-    margin-top: 4px;
-    color: rgba(7, 20, 17, 0.58);
-    font-size: 0.82rem;
-    font-weight: 850;
-  }
 
   @media (max-width: 980px) {
     .sentence-planner {
@@ -6433,13 +6167,29 @@ const heroMoodTiles = site.heroMoodTiles || [];
   }
 
   @media (max-width: 760px) {
+    .planner-band {
+      overflow: hidden;
+    }
+
+    .planner-band .container {
+      width: 100%;
+      max-width: 100%;
+      padding-inline: 12px;
+    }
+
     .interactive-planner {
       padding: 14px;
       border-radius: 22px;
     }
 
     .interactive-planner .planner-copy h2 {
-      font-size: clamp(2.1rem, 12vw, 3.8rem);
+      max-width: 100%;
+      font-size: clamp(2.25rem, 10.5vw, 3rem);
+      line-height: 1;
+    }
+
+    .interactive-planner .planner-copy p {
+      max-width: 28ch;
     }
 
     .sentence-planner {
@@ -6453,14 +6203,16 @@ const heroMoodTiles = site.heroMoodTiles || [];
 
     .travel-sentence {
       gap: 7px;
-      font-size: clamp(1.18rem, 6.6vw, 1.9rem);
+      max-width: 100%;
+      min-width: 0;
+      font-size: clamp(1.02rem, 5.2vw, 1.36rem);
       line-height: 1.28;
     }
 
     .interactive-planner .signal > button {
       max-width: calc(100vw - 52px);
-      padding: 8px 32px 9px 12px;
-      font-size: 0.88em;
+      padding: 7px 28px 8px 11px;
+      font-size: 0.82em;
     }
 
     .interactive-planner .signal-options {
@@ -6475,10 +6227,6 @@ const heroMoodTiles = site.heroMoodTiles || [];
     .planner-visual {
       min-height: 270px;
       border-radius: 16px;
-    }
-
-    .interactive-planner .planner-live-results {
-      grid-template-columns: 1fr;
     }
   }
 </style>
