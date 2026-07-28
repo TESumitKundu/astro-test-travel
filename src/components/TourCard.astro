@@ -13,240 +13,196 @@ const image = getTourImage(tour);
 const seasons = asList(tour.data.season);
 const travelStyles = asList(tour.data.travelStyle);
 const bestMonths = asList(tour.data.bestMonths);
+const durationType = tour.data.duration.days <= 4 ? "short" : "long";
+const durationLabel = formatDuration(tour.data.duration);
 ---
 
-<article
-  class:list={["tour-card", { compact }]}
+<a
+  class:list={["tour-card", `tour-card--${durationType}`]}
+  href={withBase(`/tours/${tour.slug}/`)}
+  aria-label={`View ${tour.data.title}`}
   data-place={tour.data.place}
   data-seasons={seasons.join(",")}
   data-styles={travelStyles.join(",")}
-  data-duration={tour.data.duration.days <= 4 ? "short" : "long"}
+  data-duration={durationType}
   data-months={bestMonths.join(",")}
 >
-  <a
-    class="image-link"
-    href={withBase(`/tours/${tour.slug}/`)}
-    aria-label={tour.data.title}
-  >
+  <div class="image-link">
     <img src={withBase(image)} alt="" loading="lazy" />
-    <span class="image-badge">{formatDuration(tour.data.duration)}</span>
-  </a>
+  </div>
+
   <div class="card-body">
     <div class="place-row">
       <p class="place-heading">{tour.data.place}</p>
-      <span>{seasons.join(", ") || "All season"}</span>
+      <span>{durationLabel}</span>
     </div>
 
-    <h3><a href={withBase(`/tours/${tour.slug}/`)}>{tour.data.title}</a></h3>
-    <div class="style-row" aria-label="Travel styles">
-      {
-        (travelStyles.length ? travelStyles : ["Leisure"])
-          .slice(0, 3)
-          .map((style) => <span>{style}</span>)
-      }
-    </div>
-    {
-      !compact && (
-        <p>
-          Best in {bestMonths.slice(0, 3).join(", ") || "flexible months"}
-          {bestMonths.length > 3 ? "..." : ""}
-        </p>
-      )
-    }
+    <h3>{tour.data.title}</h3>
+
     <div class="price-row">
       <div>
         <span>Starting from</span>
-        <br />
         <strong class="pricing">{formatInr(tour.data.costInr)}</strong>
       </div>
-      <span>min {tour.data.minHeadCount} heads</span>
     </div>
-    <a class="read-more" href={withBase(`/tours/${tour.slug}/`)}>View tour</a>
   </div>
-</article>
+</a>
 
 <style>
   .tour-card {
     position: relative;
     display: grid;
+    min-height: 430px;
     overflow: hidden;
-    min-height: 100%;
-    border: 1px solid rgba(255, 255, 255, 0.72);
+    isolation: isolate;
+    border: 0;
     border-radius: 28px;
-    background: var(--surface-strong);
-    box-shadow: 0 22px 70px rgba(23, 33, 27, 0.12);
+    background: #071411;
+    color: #fff;
+    text-decoration: none;
+    transform: translateZ(0);
     transition:
-      transform 180ms ease,
-      box-shadow 180ms ease;
+      transform 260ms ease,
+      filter 260ms ease;
   }
 
-  .tour-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 32px 90px rgba(23, 33, 27, 0.18);
+  .tour-card:hover,
+  .tour-card:focus-within {
+    transform: translateY(-5px);
   }
 
   .image-link {
-    position: relative;
+    position: absolute;
+    inset: 0;
     display: block;
     overflow: hidden;
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at 78% 18%, rgba(255, 189, 40, 0.24), transparent 18%),
+      linear-gradient(135deg, #e8f5ff, #eef8f4 52%, #fff4ea);
   }
 
   .image-link img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     object-fit: cover;
-    transition: transform 240ms ease;
+    transform: scale(1.02);
+    transition:
+      filter 260ms ease,
+      transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .image-link::after {
     position: absolute;
     inset: auto 0 0;
-    height: 48%;
+    height: 58%;
     content: "";
-    background: linear-gradient(180deg, transparent, rgba(8, 24, 20, 0.58));
+    background:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(7, 20, 17, 0.34) 34%,
+        rgba(7, 20, 17, 0.74) 100%
+      );
     pointer-events: none;
   }
 
-  .image-badge {
-    position: absolute;
-    left: 14px;
-    bottom: 14px;
-    z-index: 1;
-    display: inline-flex;
-    min-height: 34px;
-    align-items: center;
-    padding: 0 12px;
-    border: 1px solid rgba(255, 255, 255, 0.42);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 900;
-    backdrop-filter: blur(12px);
-  }
-
-  .tour-card:hover .image-link img {
-    transform: scale(1.035);
+  .tour-card:hover .image-link img,
+  .tour-card:focus-within .image-link img {
+    filter: saturate(1.08) contrast(1.03);
+    transform: scale(1.08);
   }
 
   .card-body {
+    position: relative;
+    z-index: 2;
+    align-self: end;
     display: grid;
-    gap: 12px;
-    padding: 20px;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 22px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08)),
+      rgba(7, 20, 17, 0.18);
+    color: #fff;
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  .place-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
 
   .place-heading {
     margin: 0;
-    color: var(--accent-dark);
-    font-family: var(--ff-head);
-    font-size: 1.05rem;
-    font-weight: 800;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0;
     line-height: 1;
   }
 
-  .place-row,
-  .price-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 0.84rem;
-    font-weight: 800;
-  }
-
   .place-row > span {
-    padding: 5px 10px;
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    padding: 0 10px;
     border-radius: 999px;
-    background: #eef8f4;
-    color: var(--green);
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .style-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-
-  .style-row span {
-    padding: 5px 9px;
-    border: 1px solid rgba(15, 118, 110, 0.16);
-    border-radius: 999px;
-    background: #eef8f4;
-    color: var(--green);
-    font-size: 0.78rem;
-    font-weight: 900;
-  }
-
-  strong.pricing {
-    color: var(--accent-dark);
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 850;
+    white-space: nowrap;
   }
 
   h3 {
     margin: 0;
-    font-size: 1.42rem;
-    font-weight: 700;
-    line-height: 1.08;
-    color: var(--ink);
-  }
-
-  h3 a,
-  .read-more {
-    text-decoration: none;
-  }
-
-  h3 a:hover,
-  .read-more:hover {
-    color: var(--accent);
-  }
-
-  p {
-    margin: 0;
-    color: var(--muted);
-  }
-
-  strong {
-    color: var(--ink);
-    font-size: 1.22rem;
-  }
-
-  .read-more {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    border-radius: 16px;
-    background: #fff4ea;
-    color: var(--accent-dark);
-    font-weight: 800;
-  }
-
-  .read-more:hover {
-    background: var(--accent);
+    max-width: 100%;
     color: #fff;
+    font-size: clamp(1rem, 1.25vw, 1.18rem);
+    font-weight: 560;
+    line-height: 1.25;
   }
 
-  .compact .card-body {
-    padding: 16px;
+  .price-row {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 0.82rem;
+    font-weight: 750;
+  }
+
+  .price-row div {
+    display: grid;
+    gap: 2px;
+  }
+
+  strong.pricing {
+    color: #fff;
+    font-size: 1.12rem;
+    line-height: 1;
   }
 
   @media (max-width: 620px) {
     .tour-card {
-      border-radius: 22px;
-      box-shadow: 0 14px 40px rgba(23, 33, 27, 0.12);
+      min-height: 420px;
+      border-radius: 24px;
     }
 
-    .image-link img {
-      aspect-ratio: 1.22 / 1;
+    .card-body {
+      padding: 16px;
+      border-radius: 20px;
     }
 
-    .read-more {
-      min-height: 48px;
-      border-radius: 16px;
+    .place-row,
+    .price-row {
+      align-items: flex-start;
+      flex-direction: column;
     }
   }
 </style>
