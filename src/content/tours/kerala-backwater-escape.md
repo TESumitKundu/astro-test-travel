@@ -9,6 +9,7 @@ bestMonths: ["November", "December", "January", "February"]
 season: ["Winter"]
 travelStyle: ["Backwater", "Leisure", "Culture"]
 coverImage: "/uploads/tour-kerala.svg"
+coverImageUrl: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1400&q=85"
 costInr: 18500
 minHeadCount: 4
 featured: true

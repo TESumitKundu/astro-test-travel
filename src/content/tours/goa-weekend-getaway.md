@@ -17,7 +17,7 @@ travelStyle:
   - Beach
   - Leisure
 coverImage: /uploads/tour-goa.svg
-coverImageUrl: https://images.unsplash.com/photo-1512343879784-a960bf40e7f2
+coverImageUrl: https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1400&q=85
 costInr: 9500
 minHeadCount: 2
 featured: true

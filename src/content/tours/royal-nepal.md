@@ -19,6 +19,7 @@ travelStyle:
   - Heritage
   - Culture
 coverImage: /uploads/Tourist-Attractions-in-Kathmandu-Nepal-.jpg
+coverImageUrl: https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=85
 costInr: 12297
 minHeadCount: 22
 featured: false

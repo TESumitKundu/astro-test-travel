@@ -18,7 +18,7 @@ placesToCover:
   - name: Pelling
     nights: 1
 coverImage: /uploads/tour-sikkim.svg
-coverImageUrl: https://images.unsplash.com/photo-1662551392187-768334a36d4e
+coverImageUrl: https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1400&q=85
 costInr: 14500000
 minHeadCount: 4
 featured: false

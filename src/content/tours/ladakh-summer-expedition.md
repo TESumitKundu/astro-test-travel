@@ -9,6 +9,7 @@ bestMonths: ["June", "July", "August", "September"]
 season: ["Summer"]
 travelStyle: ["Mountain", "Adventure"]
 coverImage: "/uploads/tour-ladakh.svg"
+coverImageUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85"
 costInr: 39500
 minHeadCount: 6
 featured: true

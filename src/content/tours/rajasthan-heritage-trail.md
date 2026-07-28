@@ -9,6 +9,7 @@ bestMonths: ["October", "November", "December", "January", "February", "July"]
 season: ["Winter"]
 travelStyle: ["Heritage", "Culture", "Leisure"]
 coverImage: "/uploads/tour-rajasthan.svg"
+coverImageUrl: "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1400&q=85"
 costInr: 28500
 minHeadCount: 6
 featured: true

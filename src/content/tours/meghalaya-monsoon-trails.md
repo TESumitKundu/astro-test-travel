@@ -9,6 +9,7 @@ bestMonths: ["June"]
 season: ["Monsoon"]
 travelStyle: ["Forest", "Adventure", "Mountain"]
 coverImage: "/uploads/tour-meghalaya.svg"
+coverImageUrl: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1400&q=85"
 costInr: 23500
 minHeadCount: 4
 featured: false
