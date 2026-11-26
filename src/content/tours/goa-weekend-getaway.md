@@ -1,5 +1,5 @@
 ---
-title: Goooooa Weekend Getaway
+title: Gooooo0000000000000a Weekend Getaway
 slug: goa-weekend-getaway
 place: Goa
 duration:
