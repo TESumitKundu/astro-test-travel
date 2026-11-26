@@ -1,5 +1,5 @@
 ---
-title: Goa Weekend Getaway
+title: Goooooa Weekend Getaway
 slug: goa-weekend-getaway
 place: Goa
 duration:
